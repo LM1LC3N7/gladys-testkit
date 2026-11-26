@@ -27,7 +27,7 @@ test('refusePort: ECONNREFUSED', async () => {
 });
 
 // ws comes from a repo that has it (the kit depends on nothing).
-const WS_FROM = process.env.TESTKIT_WS_FROM ?? '/home/claude/code/integrations/gladys-atag';
+const WS_FROM = process.env.TESTKIT_WS_FROM ?? process.cwd();
 const hasWs = existsSync(`${WS_FROM}/node_modules/ws`);
 
 test('wsServer: greeting, answers, broadcast, close', { skip: !hasWs && `no ws in ${WS_FROM}` }, async () => {

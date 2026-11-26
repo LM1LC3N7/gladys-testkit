@@ -1,12 +1,17 @@
 # gladys-testkit
 
 Fake devices and clocks for testing Gladys external integrations: ESM, Node 22/24, no dependency.
-Import by absolute path from a repo test or a throwaway script; every server listens on 127.0.0.1
-(free port) and `await x.close()` closes it and its connections. `npm test` tests the kit.
+Clone it next to your integrations and import it by path from a repo test or a throwaway script
+(or copy the files you need into `test/kit`); every server listens on 127.0.0.1 (free port) and
+`await x.close()` closes it and its connections. `npm test` tests the kit (set `TESTKIT_SDK_FROM` and
+`TESTKIT_WS_FROM` to an integration repo with `node_modules` to run the SDK and WebSocket tests).
 
 ```js
-import { tcpServer, httpServer, testClock } from '/home/claude/code/ref/gladys-testkit/index.mjs';
+import { tcpServer, httpServer, testClock } from '../../gladys-testkit/index.mjs';
 ```
+
+**Test certificates only**: `certs/*.key` are private keys made for these tests and published on
+purpose. Never use them anywhere else.
 
 **`tcpServer({ onConnect, onData, latencyMs, singleClient, silentAfter, closeAfterBytes })`**: a
 device read like a firmware loop: everything waiting in one chunk (pipelined requests arrive glued),

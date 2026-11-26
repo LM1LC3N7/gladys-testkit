@@ -50,7 +50,7 @@ test('memoryLogger keeps the lines', () => {
   assert.deepEqual(logger.lines, ['warn hub down']);
 });
 
-const REPO = process.env.TESTKIT_SDK_FROM ?? '/home/claude/code/integrations/gladys-atag';
+const REPO = process.env.TESTKIT_SDK_FROM ?? process.cwd();
 const hasSdk = existsSync(join(REPO, 'node_modules/@gladysassistant/integration-sdk'));
 
 test('sdkTesting finds the fake Gladys of a repo', { skip: !hasSdk && `no SDK in ${REPO}` }, async () => {
